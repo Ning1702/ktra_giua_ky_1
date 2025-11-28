@@ -1,0 +1,42 @@
+﻿@model vdan_231230859_de01.Models.vdanComputer
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>vdanComputer</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.vdanComName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.vdanComName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.vdanComPrice)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.vdanComPrice)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.vdanComImagine)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.vdanComImagine)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.vdanComStatus)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.vdanComStatus)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.vdanComId">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

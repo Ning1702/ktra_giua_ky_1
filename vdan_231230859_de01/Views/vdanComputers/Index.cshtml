@@ -1,0 +1,53 @@
+﻿@model IEnumerable<vdan_231230859_de01.Models.vdanComputer>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Thêm mới</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.vdanComName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vdanComPrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vdanComImagine)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vdanComStatus)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    @item.vdanComName
+            </td>
+            <td>
+                    @item.vdanComPrice
+            </td>
+            <td>
+                    <img src="@item.vdanComImagine" alt="Image" width="100" />
+            </td>
+            <td>
+                    @(item.vdanComStatus ? "Còn hàng" : "Hết hàng")
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.vdanComId">Sửa</a> |
+                <a asp-action="Details" asp-route-id="@item.vdanComId">Xem</a> |
+                <a asp-action="Delete" asp-route-id="@item.vdanComId">Xóa</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
